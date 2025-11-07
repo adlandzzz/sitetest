@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TBG CRM - Панель менеджера</title>
+    <link rel="stylesheet" href="/css/old-style.css">
+    <a href="/chats" class="nav-link">💬 Чаты</a>
+    <style>
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .manager-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .action-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/manager/dashboard" class="logo">TBG CRM MANAGER</a>
+                <nav class="nav">
+                    <span style="color: var(--muted-foreground);">👨‍💼 {{ user.username }}</span>
+                    <a href="/manager/dashboard" class="nav-link active">📊 Дашборд</a>
+                    <a href="/logout" class="nav-link">🚪 Выход</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>👨‍💼 Панель менеджера</h1>
+                <div class="text-sm text-muted-foreground">KPI: {{ user.kpi_score }}%</div>
+            </div>
+
+            <div class="welcome-card">
+                <h2>Добро пожаловать, {{ user.username }}!</h2>
+                <p>Ваш KPI: <strong>{{ user.kpi_score }}%</strong> • Статус: <strong>Активен</strong></p>
+            </div>
+
+            <!-- KPI и статистика -->
+            <div class="kpi-card">
+                <h3>📈 Ваши показатели</h3>
+                <div class="kpi-score">{{ user.kpi_score }}%</div>
+                <div class="text-sm text-muted-foreground">Общий рейтинг эффективности</div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-value">{{ stats.total_chats }}</div>
+                    <div class="stat-label">Мои чаты</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value">{{ stats.urgent_chats }}</div>
+                    <div class="stat-label">Срочные</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🟢</div>
+                    <div class="stat-value">{{ stats.active_chats }}</div>
+                    <div class="stat-label">Активные</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏪</div>
+                    <div class="stat-value">{{ stats.total_shops }}</div>
+                    <div class="stat-label">Мои магазины</div>
+                </div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🚀 Быстрые действия</h2>
+                </div>
+                <div class="manager-actions">
+                    <div class="action-card" onclick="location.href='#'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                        <div style="font-weight: 600;">Все чаты</div>
+                        <div class="text-sm text-muted-foreground">Работа с клиентами</div>
+                    </div>
+                    <div class="action-card" onclick="location.href='#'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔥</div>
+                        <div style="font-weight: 600;">Срочные чаты</div>
+                        <div class="text-sm text-muted-foreground">Требуют ответа</div>
+                    </div>
+                    <div class="action-card" onclick="location.href='#'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚚</div>
+                        <div style="font-weight: 600;">Доставки</div>
+                        <div class="text-sm text-muted-foreground">Отслеживание заказов</div>
+                    </div>
+                    <div class="action-card" onclick="location.href='#'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                        <div style="font-weight: 600;">Моя статистика</div>
+                        <div class="text-sm text-muted-foreground">KPI и эффективность</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        console.log('👨‍💼 Панель менеджера загружена');
+    </script>
+</body>
+</html>
